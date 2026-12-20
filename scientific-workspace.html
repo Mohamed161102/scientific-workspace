@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WsrcBCCiRfW+lhHhqF/lsae5GqgkS3Ns4wNEflZpZSM=' 'sha256-Gv8gaZFs4hLqyKy7k6ibTIDs61WtdeV1njY/ZxTlLrg='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Scientific Workspace</title>
   <style>
 /* styles/tokens.css */
@@ -945,6 +946,234 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
   .tab { flex: none; }
 }
 
+/* Research desktop shell */
+:root {
+  --accent: #315f73;
+  --accent-hover: #244b5c;
+  --accent-soft: #edf3f5;
+  --bg-canvas: #edf1f2;
+  --bg-subtle: #f3f6f6;
+  --bg-header: #e7edee;
+  --bg-hover: #e8eff0;
+  --border: #d4dddf;
+  --border-strong: #bac9cc;
+  --topbar-h: 48px;
+  --sidebar-w: 224px;
+  --inspector-w: 300px;
+}
+
+#topbar {
+  background: #fbfcfc;
+  box-shadow: 0 1px 0 var(--border);
+}
+.brand {
+  grid-template-columns: 30px auto;
+  column-gap: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.brand::before {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #244c5b;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, transparent 44%, #dfeaed 44%, #dfeaed 56%, transparent 56%),
+    linear-gradient(0deg, transparent 44%, #dfeaed 44%, #dfeaed 56%, transparent 56%),
+    #315f73;
+  box-shadow: none;
+}
+.brand small {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #71858a;
+}
+#workbench { background: var(--bg-canvas); }
+#sidebar {
+  background: #eef3f3;
+  border-right: 1px solid var(--border);
+  padding: 12px 9px 18px;
+}
+.nav-group {
+  margin: 5px 8px 2px;
+  padding: 8px 0 3px;
+  color: #7a8a8d;
+  border-bottom: 1px solid #dde5e6;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+}
+.nav-item {
+  min-height: 38px;
+  margin: 1px 0;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: #465f64;
+  font-size: 12.5px;
+}
+.nav-item:hover { transform: none; background: #e3ebec; }
+.nav-item.active {
+  border: 1px solid #c9d8db;
+  background: #dfeaec;
+  color: #244d5b;
+  box-shadow: inset 3px 0 0 #315f73;
+}
+.nav-item.active::before { display: none; }
+#workspace {
+  background:
+    linear-gradient(90deg, rgb(49 95 115 / 2%) 1px, transparent 1px),
+    linear-gradient(0deg, rgb(49 95 115 / 2%) 1px, transparent 1px),
+    var(--bg-canvas);
+  background-size: 24px 24px;
+  padding: 22px 24px 30px;
+}
+#inspector {
+  background: #f5f7f7;
+  border-left: 1px solid var(--border);
+  padding: 16px 14px;
+}
+.panel {
+  border-radius: 8px;
+  border-color: #ccd7d9;
+  box-shadow: 0 2px 8px rgb(31 58 64 / 4%);
+}
+.panel:hover {
+  border-color: #bac9cc;
+  box-shadow: 0 3px 10px rgb(31 58 64 / 5%);
+}
+.panel-head {
+  min-height: 46px;
+  padding: 10px 14px;
+  background: #fafbfb;
+}
+.panel-head h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+.panel-body { padding: 14px; }
+.dictionary-panel .panel-head {
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+}
+.dictionary-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.dictionary-toolbar .field { min-width: 120px; }
+.dictionary-toolbar input { width: 190px; }
+.dictionary-table-wrap {
+  max-height: calc(100vh - 230px);
+  overflow: auto;
+  padding: 0;
+}
+.variable-dictionary {
+  min-width: 1380px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.variable-dictionary th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #edf2f2;
+  border-bottom: 1px solid #bdcbce;
+  white-space: nowrap;
+}
+.variable-dictionary td {
+  border-right: 1px solid #edf1f1;
+  border-bottom: 1px solid #edf1f1;
+  background: #fff;
+  padding: 5px;
+  vertical-align: middle;
+}
+.variable-dictionary tbody tr:nth-child(even) td { background: #fafbfb; }
+.variable-dictionary tbody tr:hover td { background: #eef4f4; }
+.variable-dictionary input,
+.variable-dictionary select {
+  width: 100%;
+  min-width: 70px;
+  height: 32px;
+  min-height: 32px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: transparent;
+  border-color: transparent;
+}
+.variable-dictionary input:hover,
+.variable-dictionary select:hover,
+.variable-dictionary input:focus,
+.variable-dictionary select:focus {
+  background: #fff;
+  border-color: #9db3b7;
+}
+.variable-dictionary .dict-name { min-width: 130px; font-family: var(--font-mono); }
+button, select, input, textarea { border-radius: 6px; }
+button {
+  min-height: 34px;
+  box-shadow: none;
+  transform: none;
+}
+button:hover:not(:disabled) { transform: none; }
+button.primary {
+  background: #315f73;
+  border-color: #315f73;
+  box-shadow: none;
+}
+button.primary:hover:not(:disabled) { background: #244b5c; }
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-radius: 6px;
+  border-color: #bccacd;
+  background: #fff;
+}
+.tabs {
+  border-bottom: 1px solid #ccd7d9;
+  margin-bottom: 12px;
+  padding-left: 0;
+}
+.tab {
+  border-radius: 6px 6px 0 0;
+  padding: 8px 11px 10px;
+  color: #64777b;
+}
+.tab.active {
+  border-bottom: 2px solid #315f73;
+  color: #315f73;
+}
+.dropzone {
+  border-radius: 8px;
+  border-style: dashed;
+  background: #f7f9f9;
+  box-shadow: none;
+}
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: #315f73;
+  box-shadow: inset 0 0 0 1px #315f73;
+}
+#statusbar {
+  background: #edf2f2;
+  border-top: 1px solid #ccd7d9;
+  color: #687b7f;
+}
+.toast { border-radius: 7px; }
+.modal-box { border-radius: 9px; }
+
+@media (max-width: 760px) {
+  .dictionary-panel .panel-head { align-items: flex-start; flex-direction: column; }
+  .dictionary-toolbar { width: 100%; flex-wrap: wrap; }
+  .dictionary-toolbar .field { flex: 1 1 140px; }
+  .dictionary-toolbar input { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1041,6 +1270,41 @@ function escHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+function sanitizeImportedSvg(rawSvg) {
+  if (typeof rawSvg !== 'string' || rawSvg.length > 2_000_000) return '';
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(rawSvg, 'image/svg+xml');
+  if (doc.querySelector('parsererror')) return '';
+  const root = doc.documentElement;
+  if (!root || root.localName.toLowerCase() !== 'svg') return '';
+
+  const forbiddenElements = new Set([
+    'script', 'foreignobject', 'iframe', 'object', 'embed', 'audio', 'video',
+    'canvas', 'style', 'link', 'meta', 'a', 'use', 'image'
+  ]);
+  doc.querySelectorAll('*').forEach((element) => {
+    if (element !== root && forbiddenElements.has(element.localName.toLowerCase())) {
+      element.remove();
+      return;
+    }
+    [...element.attributes].forEach((attr) => {
+      const name = attr.name.toLowerCase();
+      const value = attr.value.trim();
+      if (name.startsWith('on') || name === 'href' || name === 'xlink:href' ||
+          name === 'style' || name === 'src' || /(?:javascript|data|https?|ftp):/i.test(value)) {
+        element.removeAttribute(attr.name);
+      }
+    });
+  });
+
+  return new XMLSerializer().serializeToString(root).slice(0, 2_000_000);
+}
+function svgDataUrl(svg) {
+  const safe = sanitizeImportedSvg(svg);
+  if (!safe) return null;
+  return URL.createObjectURL(new Blob([safe], { type: 'image/svg+xml;charset=utf-8' }));
 }
 function uid() {
   return (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)).toUpperCase();
@@ -1284,15 +1548,35 @@ async function deflateRaw(bytes) {
   return { data: out, method: 8 };
 }
 
-async function inflateRaw(bytes) {
+async function inflateRaw(bytes, maxBytes = 100 * 1024 * 1024) {
   if (typeof DecompressionStream === 'undefined') {
     throw new Error('DecompressionStream indisponible dans ce navigateur.');
   }
   const ds = new DecompressionStream('deflate-raw');
   const w = ds.writable.getWriter();
-  w.write(bytes);
-  w.close();
-  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+  await w.write(bytes);
+  await w.close();
+
+  const reader = ds.readable.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new Error(`Archive ZIP refusée : fichier décompressé supérieur à ${Math.round(maxBytes / 1024 / 1024)} Mo.`);
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return out;
 }
 
 /**
@@ -1381,6 +1665,10 @@ async function createZip(entries) {
 async function readZip(buffer) {
   const bytes = new Uint8Array(buffer);
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const MAX_FILES = 1000;
+  const MAX_ENTRY_UNCOMPRESSED = 100 * 1024 * 1024;
+  const MAX_TOTAL_UNCOMPRESSED = 250 * 1024 * 1024;
+  let totalUncompressed = 0;
   let eocdOffset = -1;
   for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
     if (view.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; }
@@ -1392,10 +1680,13 @@ async function readZip(buffer) {
   const dec = new TextDecoder();
   const files = new Map();
 
+  if (count > MAX_FILES) throw new Error('Archive ZIP invalide : trop de fichiers.');
   for (let i = 0; i < count; i++) {
+    if (cdOffset + 46 > eocdOffset) throw new Error('Archive ZIP invalide : répertoire central hors bornes.');
     if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
     const method = view.getUint16(cdOffset + 10, true);
     const compSize = view.getUint32(cdOffset + 20, true);
+    const uncompSize = view.getUint32(cdOffset + 24, true);
     const nameLen = view.getUint16(cdOffset + 28, true);
     const extraLen = view.getUint16(cdOffset + 30, true);
     const commentLen = view.getUint16(cdOffset + 32, true);
@@ -1403,14 +1694,43 @@ async function readZip(buffer) {
     const name = dec.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
     cdOffset += 46 + nameLen + extraLen + commentLen;
 
+    if (uncompSize > MAX_ENTRY_UNCOMPRESSED) {
+      throw new Error(`Archive ZIP refusée : fichier trop volumineux (${name}).`);
+    }
+    totalUncompressed += uncompSize;
+    if (totalUncompressed > MAX_TOTAL_UNCOMPRESSED) {
+      throw new Error('Archive ZIP refusée : taille décompressée globale trop élevée.');
+    }
+    if (localOffset < 0 || localOffset + 30 > bytes.length || view.getUint32(localOffset, true) !== 0x04034b50) {
+      throw new Error(`Archive ZIP invalide : en-tête local introuvable (${name}).`);
+    }
     const lNameLen = view.getUint16(localOffset + 26, true);
     const lExtraLen = view.getUint16(localOffset + 28, true);
     const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+    if (dataStart > bytes.length) {
+      throw new Error(`Archive ZIP invalide : noms locaux hors bornes (${name}).`);
+    }
+    const localName = dec.decode(bytes.subarray(localOffset + 30, localOffset + 30 + lNameLen));
+    if (localName !== name) {
+      throw new Error(`Archive ZIP invalide : noms d’entrée incohérents (${name}).`);
+    }
+    if (dataStart < localOffset || dataStart + compSize > bytes.length) {
+      throw new Error(`Archive ZIP invalide : limites hors bornes (${name}).`);
+    }
     const slice = bytes.subarray(dataStart, dataStart + compSize);
 
     if (name.endsWith('/')) continue;
-    if (method === 0) files.set(name, new Uint8Array(slice));
-    else if (method === 8) files.set(name, await inflateRaw(slice));
+    if (method === 0) {
+      if (slice.length !== uncompSize) throw new Error(`Archive ZIP invalide : taille incohérente (${name}).`);
+      files.set(name, new Uint8Array(slice));
+    }
+    else if (method === 8) {
+      const inflated = await inflateRaw(slice);
+      if (inflated.length !== uncompSize || inflated.length > MAX_ENTRY_UNCOMPRESSED) {
+        throw new Error(`Archive ZIP invalide : taille décompressée incohérente (${name}).`);
+      }
+      files.set(name, inflated);
+    }
     else throw new Error(`Méthode de compression ZIP non supportée (${method}) pour ${name}`);
   }
   return files;
@@ -1468,13 +1788,83 @@ async function exportProjectArchive(project) {
 
   return createZip(entries);
 }
+
+function normalizeImportedDataset(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cols) || !Array.isArray(raw.rows)) return null;
+  if (raw.cols.length > 500 || raw.rows.length > 250000) return null;
+
+  const cols = raw.cols.slice(0, 500).map((name, i) => {
+    const clean = typeof name === 'string' ? name.slice(0, 200).trim() : '';
+    return clean || `col_${i + 1}`;
+  });
+  const rows = raw.rows.slice(0, 250000).map((row) => {
+    if (!Array.isArray(row)) return null;
+    return cols.map((_, i) => {
+      const value = row[i];
+      if (value === null || value === undefined) return '';
+      if (typeof value === 'string') return value.slice(0, 10000);
+      if (typeof value === 'number' || typeof value === 'boolean') return String(value).slice(0, 10000);
+      return JSON.stringify(value).slice(0, 10000);
+    });
+  }).filter(Boolean);
+
+  return {
+    ...raw,
+    cols,
+    rows,
+    file: typeof raw.file === 'string' ? raw.file.slice(0, 500) : 'Importé',
+    size: typeof raw.size === 'number' ? raw.size : rows.length * cols.length,
+    version: Number.isFinite(raw.version) ? raw.version : 1,
+    badRows: Number.isFinite(raw.badRows) ? raw.badRows : 0
+  };
+}
+function normalizeImportedDictionary(raw, fallbackCols = []) {
+  if (!Array.isArray(raw)) raw = [];
+  return raw.slice(0, 500).map((item, i) => {
+    const d = item && typeof item === 'object' ? item : {};
+    const name = typeof d.name === 'string' && d.name.trim() ? d.name.slice(0, 200) : String(fallbackCols[i] || `col_${i + 1}`).slice(0, 200);
+    return {
+      name,
+      label: typeof d.label === 'string' ? d.label.slice(0, 500) : name,
+      type: ['numerique', 'texte', 'date', 'booleen'].includes(d.type) ? d.type : 'texte',
+      nature: ['quantitative', 'nominale', 'ordinale', 'date'].includes(d.nature) ? d.nature : 'nominale',
+      unit: typeof d.unit === 'string' ? d.unit.slice(0, 100) : '',
+      decimals: Number.isFinite(d.decimals) ? Math.max(0, Math.min(6, d.decimals)) : 0,
+      modalities: typeof d.modalities === 'string' ? d.modalities.slice(0, 2000) : '',
+      missingCodes: Array.isArray(d.missingCodes) ? d.missingCodes.slice(0, 100).map(String).slice(0, 100) : [],
+      minBound: typeof d.minBound === 'string' ? d.minBound.slice(0, 200) : '',
+      maxBound: typeof d.maxBound === 'string' ? d.maxBound.slice(0, 200) : '',
+      role: ['id', 'outcome', 'exposure', 'covariable', 'date', 'text'].includes(d.role) ? d.role : 'covariable',
+      notes: typeof d.notes === 'string' ? d.notes.slice(0, 5000) : ''
+    };
+  });
+}
 async function importProjectArchive(file) {
+  if (!file || file.size > 250 * 1024 * 1024) {
+    throw new Error('Archive trop volumineuse (limite : 250 Mo).');
+  }
   const name = file.name.toLowerCase();
   if (name.endsWith('.json')) {
     // Legacy v0.10.x JSON compatibility
     const obj = JSON.parse(await file.text());
     if (!obj.manifest || !obj.project) throw new Error('Fichier projet JSON non reconnu.');
     const proj = obj.project;
+    proj.ds = normalizeImportedDataset(proj.ds);
+    proj.dict = normalizeImportedDictionary(proj.dict, proj.ds?.cols);
+    if (!Array.isArray(proj.figures)) proj.figures = [];
+    proj.figures = proj.figures.map((figure) => ({
+      ...figure,
+      svg: sanitizeImportedSvg(figure.svg)
+    })).filter((figure) => figure.svg);
+    if (Array.isArray(proj.analyses)) {
+      proj.analyses = proj.analyses.map((analysis) => ({
+        ...analysis,
+        figures: Array.isArray(analysis.figures) ? analysis.figures.map((figure) => ({
+          ...figure,
+          svg: sanitizeImportedSvg(figure.svg)
+        })).filter((figure) => figure.svg) : []
+      }));
+    }
     proj.id = uid();
     proj.title = `${proj.title || 'Projet'} (importé)`;
     proj.schemaVersion = 3;
@@ -1493,6 +1883,8 @@ async function importProjectArchive(file) {
     throw new Error('Archive .sw.zip invalide (manifest.json manquant).');
   }
   const meta = readJson('project.meta.json', {});
+  const importedFigures = readJson('analyses/figures.json', []);
+  const importedAnalyses = readJson('analyses/results.json', []);
   const project = {
     id: uid(),
     schemaVersion: 4,
@@ -1504,18 +1896,55 @@ async function importProjectArchive(file) {
     updated: Date.now(),
     qualityConfig: meta.qualityConfig || {},
     analysisFilter: meta.analysisFilter || null,
-    ds: readJson('datasets/current.json', null),
-    dict: readJson('dictionary/variables.json', []),
+    ds: normalizeImportedDataset(readJson('datasets/current.json', null)),
+    dict: normalizeImportedDictionary(readJson('dictionary/variables.json', [])),
     audit: readJson('quality/audit.json', []),
     undoStack: [],
-    analyses: readJson('analyses/results.json', []),
-    figures: readJson('analyses/figures.json', []),
+    analyses: Array.isArray(importedAnalyses) ? importedAnalyses.slice(0, 1000).map((analysis) => ({
+      ...analysis,
+      figures: Array.isArray(analysis.figures) ? analysis.figures.slice(0, 500).map((figure) => ({
+        ...figure,
+        svg: sanitizeImportedSvg(figure.svg)
+      })).filter((figure) => figure.svg) : []
+    })) : [],
+    figures: Array.isArray(importedFigures) ? importedFigures.slice(0, 1000).map((figure) => ({
+      ...figure,
+      svg: sanitizeImportedSvg(figure.svg)
+    })).filter((figure) => figure.svg) : [],
     qual: readJson('qualitative/corpus.json', { docs: [], codes: [], segments: [], themes: [], memos: [], decisions: [] }),
     reports: readJson('reports/drafts.json', [])
   };
+  if (project.ds) {
+    project.dict = normalizeImportedDictionary(project.dict, project.ds.cols);
+  } else {
+    project.dict = normalizeImportedDictionary(project.dict);
+  }
+  const qual = readJson('qualitative/corpus.json', null);
+  project.qual = qual && typeof qual === 'object'
+    ? {
+        docs: Array.isArray(qual.docs) ? qual.docs.slice(0, 50000) : [],
+        codes: Array.isArray(qual.codes) ? qual.codes.slice(0, 10000) : [],
+        segments: Array.isArray(qual.segments) ? qual.segments.slice(0, 100000) : [],
+        themes: Array.isArray(qual.themes) ? qual.themes.slice(0, 10000) : [],
+        memos: Array.isArray(qual.memos) ? qual.memos.slice(0, 10000) : [],
+        decisions: Array.isArray(qual.decisions) ? qual.decisions.slice(0, 10000) : []
+      }
+    : { docs: [], codes: [], segments: [], themes: [], memos: [], decisions: [] };
+  project.reports = Array.isArray(project.reports) ? project.reports.slice(0, 1000) : [];
   const datasetLibrary = readJson('datasets/library.json', null);
   if (datasetLibrary && Array.isArray(datasetLibrary.datasets)) {
-    project.datasets = datasetLibrary.datasets;
+    project.datasets = datasetLibrary.datasets.slice(0, 100).map((dataset) => {
+      if (!dataset || typeof dataset !== 'object') return null;
+      const ds = normalizeImportedDataset(dataset.ds);
+      if (!ds) return null;
+      return {
+        ...dataset,
+        id: typeof dataset.id === 'string' ? dataset.id.slice(0, 100) : uid(),
+        name: typeof dataset.name === 'string' ? dataset.name.slice(0, 500) : 'Jeu importé',
+        ds,
+        dict: normalizeImportedDictionary(dataset.dict, ds.cols)
+      };
+    }).filter(Boolean);
     project.activeDatasetId = datasetLibrary.activeDatasetId || project.datasets[0]?.id || null;
     const activeDataset = project.datasets.find((d) => d.id === project.activeDatasetId);
     if (activeDataset) { project.ds = activeDataset.ds; project.dict = activeDataset.dict || project.dict; }
@@ -4419,12 +4848,17 @@ function svgDimensions(svgStr) {
 }
 function svgToPngBlob(svgStr) {
   return new Promise((resolve, reject) => {
+    const safeSvg = sanitizeImportedSvg(svgStr);
+    if (!safeSvg) {
+      reject(new Error('Figure SVG invalide ou non sécurisée.'));
+      return;
+    }
     const img = new Image();
-    const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const svgBlob = new Blob([safeSvg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(svgBlob);
     img.onload = () => {
       const canvas = document.createElement('canvas');
-      const dims = svgDimensions(svgStr);
+      const dims = svgDimensions(safeSvg);
       const scale = Math.min(4, 3200 / dims.width, 4800 / dims.height);
       canvas.width = Math.max(1, Math.round(dims.width * scale));
       canvas.height = Math.max(1, Math.round(dims.height * scale));
@@ -5506,61 +5940,123 @@ function renderGridTab(body, proj) {
 }
 
 function renderDictTab(body, proj) {
-  body.innerHTML = `
-    <div class="panel">
+  const dictSearch = { q: '', type: 'all', role: 'all' };
+  const paint = () => {
+    const visible = proj.dict.map((d, j) => ({ d, j })).filter(({ d }) => {
+      const hay = `${d.name} ${d.label} ${d.notes || ''}`.toLowerCase();
+      return (!dictSearch.q || hay.includes(dictSearch.q.toLowerCase())) &&
+        (dictSearch.type === 'all' || d.type === dictSearch.type) &&
+        (dictSearch.role === 'all' || d.role === dictSearch.role);
+    });
+    body.innerHTML = `
+    <div class="panel dictionary-panel">
       <div class="panel-head">
-        <h2>Dictionnaire des variables (11 champs)</h2>
-        <span class="faint">Toute modification est enregistrée automatiquement</span>
+        <div>
+          <h2>Dictionnaire des variables</h2>
+          <span class="faint">${visible.length} variable(s) affichée(s) sur ${proj.dict.length}</span>
+        </div>
+        <div class="dictionary-toolbar">
+          <label class="field">Rechercher
+            <input id="dict-search" value="${escHtml(dictSearch.q)}" placeholder="Nom, libellé, notes…" />
+          </label>
+          <label class="field">Type
+            <select id="dict-filter-type">
+              ${['all', 'numerique', 'texte', 'date', 'booleen'].map((v) => `<option value="${v}" ${dictSearch.type === v ? 'selected' : ''}>${v === 'all' ? 'Tous' : v}</option>`).join('')}
+            </select>
+          </label>
+          <label class="field">Rôle
+            <select id="dict-filter-role">
+              ${['all', 'id', 'outcome', 'exposure', 'covariable', 'date', 'text'].map((v) => `<option value="${v}" ${dictSearch.role === v ? 'selected' : ''}>${v === 'all' ? 'Tous' : v}</option>`).join('')}
+            </select>
+          </label>
+        </div>
       </div>
-      <div class="panel-body table-wrap">
-        <table class="data-table">
+      <div class="panel-body table-wrap dictionary-table-wrap">
+        <table class="data-table variable-dictionary">
           <thead>
             <tr>
-              <th>Nom technique</th><th>Libellé</th><th>Type</th><th>Nature statistique</th>
-              <th>Unité</th><th>Déc.</th><th>Codes manquants</th><th>Min</th><th>Max</th><th>Rôle</th><th>Notes / Provenance</th>
+              <th>#</th><th>Nom technique</th><th>Libellé</th><th>Type</th><th>Mesure</th>
+              <th>Unité</th><th>Déc.</th><th>Valeurs / codes manquants</th><th>Borne min</th><th>Borne max</th><th>Rôle</th><th>Notes / Provenance</th>
             </tr>
           </thead>
           <tbody>
-            ${proj.dict.map((d, j) => `
+            ${visible.map(({ d, j }) => `
               <tr>
-                <td class="mono"><b>${escHtml(d.name)}</b></td>
-                <td><input data-dj="${j}" data-df="label" value="${escHtml(d.label)}" style="width:130px" /></td>
+                <td class="muted">${j + 1}</td>
+                <td><input data-dj="${j}" data-df="name" value="${escHtml(d.name)}" class="dict-name" /></td>
+                <td><input data-dj="${j}" data-df="label" value="${escHtml(d.label)}" /></td>
                 <td><select data-dj="${j}" data-df="type">
                   ${['numerique', 'texte', 'date', 'booleen'].map((v) => `<option value="${v}" ${d.type === v ? 'selected' : ''}>${v}</option>`).join('')}
                 </select></td>
                 <td><select data-dj="${j}" data-df="nature">
                   ${['quantitative', 'nominale', 'ordinale', 'date'].map((v) => `<option value="${v}" ${d.nature === v ? 'selected' : ''}>${v}</option>`).join('')}
                 </select></td>
-                <td><input data-dj="${j}" data-df="unit" value="${escHtml(d.unit)}" style="width:65px" /></td>
-                <td><input data-dj="${j}" data-df="decimals" type="number" min="0" max="6" value="${d.decimals ?? 2}" style="width:52px" /></td>
-                <td><input data-dj="${j}" data-df="missingCodes" value="${escHtml((d.missingCodes || []).join(', '))}" placeholder="999, 99" style="width:90px" /></td>
-                <td><input data-dj="${j}" data-df="minBound" value="${escHtml(d.minBound)}" style="width:60px" /></td>
-                <td><input data-dj="${j}" data-df="maxBound" value="${escHtml(d.maxBound)}" style="width:60px" /></td>
+                <td><input data-dj="${j}" data-df="unit" value="${escHtml(d.unit)}" /></td>
+                <td><input data-dj="${j}" data-df="decimals" type="number" min="0" max="6" value="${d.decimals ?? 2}" /></td>
+                <td><input data-dj="${j}" data-df="missingCodes" value="${escHtml((d.missingCodes || []).join(', '))}" placeholder="999, 99" title="Codes interprétés comme manquants" /></td>
+                <td><input data-dj="${j}" data-df="minBound" value="${escHtml(d.minBound)}" /></td>
+                <td><input data-dj="${j}" data-df="maxBound" value="${escHtml(d.maxBound)}" /></td>
                 <td><select data-dj="${j}" data-df="role">
                   ${['id', 'outcome', 'exposure', 'covariable', 'date', 'text'].map((v) => `<option value="${v}" ${d.role === v ? 'selected' : ''}>${v}</option>`).join('')}
                 </select></td>
-                <td><input data-dj="${j}" data-df="notes" value="${escHtml(d.notes)}" style="width:140px" /></td>
+                <td><input data-dj="${j}" data-df="notes" value="${escHtml(d.notes)}" /></td>
               </tr>`).join('')}
           </tbody>
         </table>
       </div>
     </div>`;
 
-  body.querySelectorAll('[data-dj]').forEach((el) => {
-    el.onchange = async () => {
-      const j = Number(el.dataset.dj);
-      const f = el.dataset.df;
-      if (f === 'missingCodes') {
-        proj.dict[j].missingCodes = el.value.split(',').map((s) => s.trim()).filter(Boolean);
-      } else if (f === 'decimals') {
-        proj.dict[j].decimals = Number(el.value) || 0;
-      } else {
-        proj.dict[j][f] = el.value;
-      }
-      await persistCurrentProject();
-      toast(`Variable « ${proj.dict[j].name} » mise à jour.`);
+    body.querySelector('#dict-search').oninput = (event) => {
+      dictSearch.q = event.target.value;
+      paint();
+      body.querySelector('#dict-search')?.focus();
+      const input = body.querySelector('#dict-search');
+      if (input) input.setSelectionRange(dictSearch.q.length, dictSearch.q.length);
     };
-  });
+    body.querySelector('#dict-filter-type').onchange = (event) => {
+      dictSearch.type = event.target.value;
+      paint();
+    };
+    body.querySelector('#dict-filter-role').onchange = (event) => {
+      dictSearch.role = event.target.value;
+      paint();
+    };
+
+    body.querySelectorAll('[data-dj]').forEach((el) => {
+      el.onchange = async () => {
+        const j = Number(el.dataset.dj);
+        const f = el.dataset.df;
+        if (f === 'missingCodes') {
+          proj.dict[j].missingCodes = el.value.split(',').map((s) => s.trim()).filter(Boolean);
+        } else if (f === 'decimals') {
+          proj.dict[j].decimals = Math.max(0, Math.min(6, Number(el.value) || 0));
+        } else if (f === 'name') {
+          const nextName = el.value.trim();
+          if (!nextName) {
+            el.value = proj.dict[j].name;
+            toast('Le nom technique ne peut pas être vide.', 'err');
+            return;
+          }
+          if (proj.dict.some((d, k) => k !== j && d.name === nextName)) {
+            el.value = proj.dict[j].name;
+            toast('Ce nom technique existe déjà.', 'err');
+            return;
+          }
+          const previousName = proj.dict[j].name;
+          proj.dict[j].name = nextName;
+          if (proj.ds?.cols?.[j] !== undefined) proj.ds.cols[j] = nextName;
+          if (proj.dict[j].label === previousName) proj.dict[j].label = nextName;
+          syncActiveDataset(proj);
+        } else {
+          proj.dict[j][f] = el.value;
+        }
+        await persistCurrentProject();
+        toast(`Variable « ${proj.dict[j].name} » mise à jour.`);
+        if (f === 'name') paint();
+      };
+    });
+  };
+  paint();
 }
 
 function renderExportTab(body, proj) {
@@ -7509,16 +8005,18 @@ function renderReportsView(root) {
           const f = an.figures[fi];
           const figureToggle = root.querySelector(`[data-rp-analysis-figure="${ai}:${fi}"]`);
           if (figureToggle?.checked === false) continue;
+          const safeSvg = sanitizeImportedSvg(f.svg);
+          if (!safeSvg) continue;
           inferFigureNo++;
-          const dims = svgDimensions(f.svg);
+          const dims = svgDimensions(safeSvg);
           const widthPx = 580;
           const heightPx = Math.max(220, Math.round(widthPx * dims.height / dims.width));
           if (includePngs) {
-            const blob = await svgToPngBlob(f.svg);
+            const blob = await svgToPngBlob(safeSvg);
             const pngBytes = new Uint8Array(await blob.arrayBuffer());
             blocks.push({ type: 'image', pngBytes, widthPx, heightPx, caption: `Figure ${inferFigureNo}. ${f.title}` });
           } else {
-            blocks.push({ type: 'svg', svg: f.svg, caption: `Figure ${inferFigureNo}. ${f.title}` });
+            blocks.push({ type: 'svg', svg: safeSvg, caption: `Figure ${inferFigureNo}. ${f.title}` });
           }
         }
       }
@@ -7527,14 +8025,16 @@ function renderReportsView(root) {
       blocks.push({ type: 'h1', text: 'Figures' });
       for (let i = 0; i < proj.figures.length; i++) {
         const f = proj.figures[i];
+        const safeSvg = sanitizeImportedSvg(f.svg);
+        if (!safeSvg) continue;
         if (includePngs) {
-          const blob = await svgToPngBlob(f.svg);
+          const blob = await svgToPngBlob(safeSvg);
           const pngBytes = new Uint8Array(await blob.arrayBuffer());
-          const dims = svgDimensions(f.svg);
+          const dims = svgDimensions(safeSvg);
           const widthPx = 580;
           blocks.push({ type: 'image', pngBytes, widthPx, heightPx: Math.max(220, Math.round(widthPx * dims.height / dims.width)), caption: `Figure ${i + 1}. ${f.title}` });
         } else {
-          blocks.push({ type: 'svg', svg: f.svg, caption: `Figure ${i + 1}. ${f.title}` });
+          blocks.push({ type: 'svg', svg: safeSvg, caption: `Figure ${i + 1}. ${f.title}` });
         }
       }
     }
@@ -7565,7 +8065,10 @@ function renderReportsView(root) {
     return blocks;
   };
 
+  let previewSvgUrls = [];
   const refreshPreview = async () => {
+    previewSvgUrls.forEach((url) => URL.revokeObjectURL(url));
+    previewSvgUrls = [];
     const blocks = await assembleBlocks(false);
     const box = root.querySelector('#rp-prev-box');
     const tableHtml = (b) => {
@@ -7583,9 +8086,22 @@ function renderReportsView(root) {
       if (b.type === 'h2') return `<h4 style="margin:8px 0 4px">${escHtml(b.text)}</h4>`;
       if (b.type === 'p') return `<p class="${b.italic ? 'apa-note' : ''}">${escHtml(b.text)}</p>`;
       if (b.type === 'table') return tableHtml(b);
-      if (b.type === 'svg') return `<figure style="margin:14px 0;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff"><div style="max-width:760px;margin:auto">${b.svg}</div><figcaption class="muted" style="text-align:center">${escHtml(b.caption)}</figcaption></figure>`;
+      if (b.type === 'svg') return `<figure class="report-svg-preview" style="margin:14px 0;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff"><div class="report-svg-host" data-svg="${escHtml(b.svg)}" style="max-width:760px;margin:auto"></div><figcaption class="muted" style="text-align:center">${escHtml(b.caption)}</figcaption></figure>`;
       return '';
     }).join('') : '<span class="muted">Aucun contenu sélectionné.</span>';
+    box.querySelectorAll('.report-svg-host').forEach((host) => {
+      const url = svgDataUrl(host.dataset.svg);
+      if (!url) {
+        host.textContent = 'Figure importée invalide ou non sécurisée.';
+        return;
+      }
+      previewSvgUrls.push(url);
+      const image = document.createElement('img');
+      image.src = url;
+      image.alt = 'Figure scientifique';
+      image.style.cssText = 'display:block;width:100%;height:auto;';
+      host.replaceChildren(image);
+    });
   };
 
   root.querySelector('#rp-preview').onclick = refreshPreview;
